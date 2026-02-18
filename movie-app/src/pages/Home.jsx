@@ -1,16 +1,29 @@
 import MovieCard from "../components/MovieCard"
-import { useState } from "react"
+import { useState, useEffect} from "react"
+import { searchMovies, getPopularMovie } from "../services/api";
 import "../styles/Home.css"
 
 function Home(){
-    const [searchQuery, setSearchQuery] = useState("");
+    const [searchQuery, setSearchQuery] = useState(""); //atualiza a cada mudança no código
+    const [movies, setMovies] = useState([]) //define quando atualiza, se vazio, roda uma vez na primeira vez que o componente for renderizado
+    const [error, setError] = useState(null)
+    const [loading, setLoading] = useState(true)
 
-    const movies = [
-        {id: 1, title: "John Wick", release: "2024"},
-        {id: 2, title: "Terminator", release: "2024"},
-        {id: 3, title: "Bug's Life", release: "2024"},
-        {id: 4, title: "Batman Returns", release: "2024"},
-    ]
+    useEffect(() => {
+        const loadPopularMovies = async () => {
+            try{
+                setMovies(await getPopularMovie())
+            } catch(err) {
+                console.log(err)
+                setError("Failed to load movies...")
+            }
+            finally {
+                setLoading(false)
+            }
+        }
+
+        loadPopularMovies()
+    }, []) //função lambda, array de dependencia (vazio)
 
     const handleSearch = (e) => {
         e.preventDefault()
