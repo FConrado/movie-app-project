@@ -1,3 +1,5 @@
+import "../styles/Favorites.css"
+
 function Favorites(){
     return <div className="favs-empty">
         <h2>No favorite movies yet</h2>
